@@ -106,16 +106,24 @@ You should see the hello-world message.
 2. Lesson 1: Google Places API key -> .env  [done; Google quota caps set in Maps Platform > Quotas]
 3. Slice 1: Lookup (name + city -> address / phone / website / rating / coordinates / place type; multiple matches = print all + STOP; closed / not found get customer GUI messages; quota hit message: "Google Quota for Map reached, try later.")  [done]
 4. Slice 2: Duplicate check against the Supabase directory  [done - verified with Planta]
-5. Classification rules (lib/classify.js): Jain legend / Vegan-in-name-or-type / meat-scan= Mixed / else human. LLM (Muse Spark 1.3 contributor, reasoning effort MEDIUM) only for rare messy menus.  [rules + LLM connection done; menu fetch pending]
-6. Slice 3: Menu fetch + full classification, then listing builder preview (RULES.md applied)  [next]
-7. Slice 4: Photo fetch from Places (GetPhotoMedia)
-8. Slice 5: Submit + verify (explicit --submit only; default = dry run)
-9. Slice 6: Batch mode - an OUTER loop around the one-restaurant loop:
+5. Classification rules (lib/classify.js): Jain legend / Vegan-in-name-or-type / meat-scan= Mixed / else human. LLM (Muse Spark 1.3 contributor, reasoning effort MEDIUM) only for rare messy menus.  [done - LLM judge in lib/llmJudge.js for UNKNOWN menus; no menu text defaults to Mixed (incident #10)]
+6. Slice 3: Menu fetch + full classification, then listing builder preview (RULES.md applied)  [done - lib/menuFetch.js follows menu links, then probes /menu and /menus, then the homepage; lib/buildListing.js]
+7. Slice 4: Photo fetch from Places (GetPhotoMedia)  [done - lib/photo.js]
+8. Slice 5: Submit + verify (explicit --submit only; default = dry run)  [done - lib/submit.js uploads the photo, inserts, reads back; lib/evaluate.js blocks bad listings before submit and compares the live row field by field after]
+9. Slice 6: Batch mode - an OUTER loop around the one-restaurant loop:  [not built]
    feed a list, the agent processes #1 fully, then #2, then #3...
    A stop on one restaurant (duplicate / closed / unclear) is recorded
    in a per-restaurant result log and does NOT kill the batch - the
    loop moves to the next one and prints a summary at the end.
    (Watch the daily Google quota cap: batch size is bounded by it.)
+
+Phase 2 status (see the sections below):
+- runAgent brain (lib/runAgent.js) shared by CLI, local server.js, and the Netlify Function  [done]
+- Netlify endpoint (netlify/functions/agent.js) + website "Add Restaurant (AI Agent)" dialog (public/add-agent-dialog.js)  [done]
+- Photo prefill + photo list picker (lib/photoRead.js)  [done]
+- International addresses: country/state/city from Google's structured address components; US stays "USA"  [done]
+- Optional "State / Country (if needed)" search-bias field (Layer 2) and the other-country confirm banner (Layer 3)  [not built]
+- iOS app "Add" screen on the same endpoint  [not built]
 
 ## End state: the public GUI (Phase 2)
 

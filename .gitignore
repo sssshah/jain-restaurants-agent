@@ -6,3 +6,6 @@ node_modules/
 runs.log.jsonl
 .DS_Store
 photos/
+
+# Local Netlify folder
+.netlify
